@@ -3,143 +3,424 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name | Portfolio</title>
+  <title>Fariz Hilman | Full-Stack Web Developer</title>
   <style>
     :root {
       --bg: #0f172a;
-      --surface: #1e293b;
+      --card: #1e293b;
+      --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --badge-bg: rgba(56, 189, 248, 0.12);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      padding: 0 1.5rem;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    header {
-      max-width: 900px;
+
+    .container {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 2rem 1.5rem;
+    }
+
+    /* Navigation */
+    header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1rem;
     }
-    nav a { margin-left: 1.5rem; color: var(--text); font-weight: 500; }
-    main { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-    section { padding: 4rem 0; border-bottom: 1px solid #334155; }
-    .hero h1 { font-size: 2.75rem; line-height: 1.2; margin-bottom: 1rem; }
-    .hero p { font-size: 1.2rem; color: var(--muted); max-width: 600px; margin-bottom: 1.5rem; }
+
+    header h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:first-child {
+      margin-left: 0;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
     .btn {
       display: inline-block;
       background: var(--accent);
       color: #0f172a;
       padding: 0.75rem 1.5rem;
       border-radius: 6px;
+      text-decoration: none;
       font-weight: 600;
+      transition: opacity 0.2s;
     }
-    .btn:hover { text-decoration: none; opacity: 0.9; }
-    h2 { font-size: 1.75rem; margin-bottom: 1.5rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
+
+    .btn:hover {
+      opacity: 0.9;
     }
-    .card {
-      background: var(--surface);
-      padding: 1.5rem;
-      border-radius: 8px;
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-    .card h3 { margin-bottom: 0.5rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
-    .tags span {
-      display: inline-block;
-      background: #0f172a;
-      font-size: 0.8rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      margin-right: 0.4rem;
+
+    .btn-outline:hover {
+      border-color: var(--accent);
       color: var(--accent);
     }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* About & Experience */
+    .exp-item {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-header h4 {
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .exp-date {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .exp-org {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .exp-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Skills */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    .skills-list li {
+      background: var(--card);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .status-badge {
+      color: var(--accent);
+      background: var(--badge-bg);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .repo-note {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Footer */
     footer {
       text-align: center;
-      padding: 2.5rem 1.5rem;
+      padding: 3rem 0;
       color: var(--muted);
       font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1>Fariz Hilman</h1>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Systems Built</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-  <header>
-    <strong>YourName.dev</strong>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-tag">Full-Stack Web Developer &bull; Surabaya, Indonesia</div>
+      <h2>Hi, I'm <span>Fariz Hilman</span>.<br />Building digital systems for public planning.</h2>
+      <p>
+        Full-stack web developer with 9+ years of experience at Bappedalitbang Kota Surabaya, specializing in government planning applications, performance monitoring systems, and enterprise IT infrastructure.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn">Explore Deployed Systems</a>
+        <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub Profile</a>
+      </div>
+    </div>
 
-  <main>
-    <section class="hero">
-      <h1>Hi, I'm Your Name.</h1>
-      <p>Software developer focused on building clean, accessible web applications and open-source tools.</p>
-      <a href="#projects" class="btn">View My Work</a>
-    </section>
-
+    <!-- About -->
     <section id="about">
-      <h2>About Me</h2>
-      <p>Write a short 2–3 sentence bio highlighting your background, core technologies, and what kind of problems you enjoy solving.</p>
+      <h3>About Me</h3>
+      <p style="color: var(--muted);">
+        I am a dedicated full-stack web programmer with a strong foundation in web development, data processing, and computer networking. Since 2017, I have built and maintained mission-critical web applications to support regional development planning, budgeting nomenclature compliance, and multi-year evaluation workflows. Certified in Data Science Fundamentals (Digital Talent Scholarship, 2024), I thrive under pressure and enjoy solving complex operational problems through clean, dependable software.
+      </p>
     </section>
 
+    <!-- Experience & Education -->
+    <section id="experience">
+      <h3>Experience &amp; Education</h3>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <h4>Programmer (Full-Stack Web Developer)</h4>
+          <span class="exp-date">Apr 2017 &ndash; Present</span>
+        </div>
+        <div class="exp-org">Badan Perencanaan Pembangunan Daerah, Penelitian dan Pengembangan (Bappedalitbang) Kota Surabaya</div>
+        <p class="exp-desc">
+          Develop and maintain end-to-end web applications for city development planning, monitoring, and internal administration. Also manage local servers, network infrastructure, data processing, and technical IT support.
+        </p>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <h4>Bachelor's Degree in Information Technology</h4>
+          <span class="exp-date">2010 &ndash; 2017</span>
+        </div>
+        <div class="exp-org">Universitas Trunojoyo Madura</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <h4>Data Science Fundamental (Government Transformation Academy)</h4>
+          <span class="exp-date">Issued May 2024</span>
+        </div>
+        <div class="exp-org">Digital Talent Scholarship &bull; Credential ID: 19979221320-78</div>
+      </div>
+    </section>
+
+    <!-- Projects -->
     <section id="projects">
-      <h2>Featured Projects</h2>
-      <div class="grid">
+      <h3>Deployed Government Systems</h3>
+      <p style="color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
+        Selected production systems developed and deployed for institutional use (source repositories are private due to government data policies).
+      </p>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
         <article class="card">
-          <h3>Project One</h3>
-          <p>A brief summary of what the project does, the problem it solves, and your role.</p>
-          <div class="tags">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
+          <div>
+            <h4>RPJMD &amp; Renstra PD Planning System</h4>
+            <p>
+              Web-based planning platform designed to draft and structure Surabaya's Medium-Term Regional Development Plan (RPJMD) and Regional Apparatus Strategic Plans (Renstra PD), aligned with Kemendagri sub-activity nomenclature regulations.
+            </p>
           </div>
-          <p style="margin-top: 1rem;">
-            <a href="https://github.com" target="_blank">GitHub Repo &rarr;</a>
-          </p>
+          <div class="card-footer">
+            <span class="status-badge">Production / Deployed</span>
+            <span class="repo-note">Private Gov Repo</span>
+          </div>
         </article>
 
+        <!-- Project 2 -->
         <article class="card">
-          <h3>Project Two</h3>
-          <p>A brief summary of what the project does, the problem it solves, and your role.</p>
-          <div class="tags">
-            <span>Python</span>
-            <span>API</span>
+          <div>
+            <h4>Multi-Year Monev System (2023&ndash;2026)</h4>
+            <p>
+              Annual Monitoring and Evaluation (Monev) application tracking program realization, performance indicators, and budget absorption across regional agencies from 2023 through 2026.
+            </p>
           </div>
-          <p style="margin-top: 1rem;">
-            <a href="https://github.com" target="_blank">GitHub Repo &rarr;</a>
-          </p>
+          <div class="card-footer">
+            <span class="status-badge">Production / Deployed</span>
+            <span class="repo-note">Private Gov Repo</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card">
+          <div>
+            <h4>e-Surat (Digital Correspondence System)</h4>
+            <p>
+              Internal electronic mail and document disposition system streamlining incoming/outgoing official correspondence, approval tracking, and digital archiving.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span class="status-badge">Production / Deployed</span>
+            <span class="repo-note">Private Gov Repo</span>
+          </div>
         </article>
       </div>
     </section>
 
-    <section id="contact" style="border-bottom: none;">
-      <h2>Get In Touch</h2>
-      <p>Feel free to reach out for collaborations or opportunities.</p>
-      <p style="margin-top: 1rem;">
-        <a href="mailto:farerich2@gmail.com">farerich2@gmail.com</a> &bull;
-        <a href="https://github.com/farzhilman" target="_blank">GitHub</a> &bull;
+    <!-- Skills -->
+    <section id="skills">
+      <h3>Core Competencies</h3>
+      <ul class="skills-list">
+        <li>Full-Stack Web Development</li>
+        <li>Database Design &amp; Data Processing</li>
+        <li>Government Planning Systems (RPJMD / Renstra)</li>
+        <li>Server &amp; Network Administration</li>
+        <li>Data Science Fundamentals</li>
+        <li>Git &amp; Version Control</li>
+        <li>IT Infrastructure &amp; Support</li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h3>Get In Touch</h3>
+      <p style="color: var(--muted); margin-bottom: 1.25rem;">
+        Interested in discussing web development, public-sector digital transformation, or collaboration opportunities? Feel free to reach out.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:farerich@gmail.com" class="btn">Email Me</a>
+        <a href="https://www.linkedin.com/in/farzhilman/" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        &copy; 2026 Fariz Hilman &bull; Surabaya, East Java &bull;
+        <a href="https://github.com" target="_blank">GitHub</a> &bull;
         <a href="https://www.linkedin.com/in/farzhilman/" target="_blank">LinkedIn</a>
       </p>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2026 farzhilman. Hosted on GitHub Pages.
-  </footer>
-
+    </footer>
+  </div>
 </body>
 </html>
